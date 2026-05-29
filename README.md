@@ -90,6 +90,24 @@ npm run seed --workspace server
 
 This creates a demo user and a starter resume you can use for the Loom walkthrough.
 
+## Continuous Integration
+
+This repository includes a GitHub Actions workflow that builds the frontend on push and pull requests to `main`.
+
+The workflow file is at `.github/workflows/ci.yml` and runs `npm ci` and `npm run build` in the `client/` workspace.
+
+## Quick Deploy (Vercel)
+
+1. Create a Vercel project and point it to this repository.
+2. Set the following environment variables in Vercel:
+	- `MONGO_URI` (if using serverless functions or a separate backend service)
+	- `JWT_SECRET`
+	- `GEMINI_API_KEY` (optional)
+	- `VITE_API_BASE_URL` -> your backend URL
+3. Use the `client` folder as the build output and the default Vite build command `npm run build`.
+
+If you'd like, I can add a basic `vercel.json` or GitHub Action to deploy on push as well.
+
 ## Backend API
 
 ### Auth
